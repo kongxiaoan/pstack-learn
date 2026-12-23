@@ -40,7 +40,7 @@ const res = await client.get('/users/1');
 if (!res.ok) throw new Error('request failed'); // 调用方不知道是哪个请求、为什么失败
 ```
 
-遵守：默认值替调用方做好决定，错误信息告诉他下一步做什么。
+遵守：默认值替调用方做好决定，错误信息告诉调用方下一步做什么。
 
 ```ts
 const client = createClient({ baseUrl: 'https://api.example.internal' });

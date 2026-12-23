@@ -8,9 +8,9 @@ title: pstack 是什么
 
 ## 一句话
 
-pstack 是 [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) 仓库里的一个插件，作者是 poteto（Lauren Tan）。他在 React 核心团队做 React Compiler，在 Meta、Netflix 写过很多年代码，现在在 Cursor。
+pstack 是 [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) 仓库里的一个插件，作者是 poteto（Lauren Tan）。她在 React 核心团队做 React Compiler，在 Meta、Netflix 写过很多年代码，现在在 Cursor。
 
-他觉得 AI 写的代码有个普遍问题：写得多、写得快，但质量差。pstack 的口号是 **if you want to go fast, go deep first**，想快先得深。它的目标不是让 Agent 多产出代码，而是让它少写、写对、写完能证明是对的。
+她觉得 AI 写的代码有个普遍问题：写得多、写得快，但质量差。pstack 的口号是 **if you want to go fast, go deep first**，想快先得深。它的目标不是让 Agent 多产出代码，而是让它少写、写对、写完能证明是对的。
 
 ## 它解决什么问题
 

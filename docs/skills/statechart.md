@@ -12,7 +12,7 @@ title: 状态图
 
 形式化验证的结果，通常只有写模型的人看得懂。TLC 吐出来的反例是一串变量赋值，Lean 报出来的是目标和假设。可真正需要看懂结果的，往往是对这个行为负责的人：产品经理、设计师、业务负责人。他们关心的是“用户离线编辑时会不会看到‘已同步’”，而不是 `\A s \in States: ...`。
 
-statechart 做的是翻译：把模型检查或证明的结果，画成操作者（使用 pstack 的那个人）能直接看懂的图，用他的词，而不是变量名和动作名。
+statechart 做的是翻译：把模型检查或证明的结果，画成操作者（使用 pstack 的那个人）能直接看懂的图，用对方自己的说法，而不是变量名和动作名。
 
 - **TLA+ 模式**：画一张状态图，状态和箭头都用操作者的说法命名。违反规则的状态用颜色标出来，并给出到达它的最短路径。
 - **Lean 4 模式**：画一张引理依赖图和一棵证明树，标出哪里有 `sorry`、哪里失败、哪里用了没检查的原生计算或自定义公理。
@@ -22,7 +22,7 @@ statechart 做的是翻译：把模型检查或证明的结果，画成操作者
 ### 在 pstack 里的位置
 
 - [`create-formal-verification-skill`](/skills/create-formal-verification-skill) 生成的验证 skill 如果用的是 TLA+，会要求后续 Agent 用 `/statechart` 读每一个结果：反例画成最短路径，通过的模型画成状态图。那边特意规定“只按名字引用 `/statechart`，不要抄它的命令和路径”，因为这些会随版本变。
-- [官方指南第 6 页](/guide/06-verify-and-ship)把它放在“验证与上线”的流程里：模型检查器的反例说服了你，但要说服对这个行为负责的人，得给他看图。
+- [官方指南第 6 页](/guide/06-verify-and-ship)把它放在“验证与上线”的流程里：模型检查器的反例说服了你，但要说服对这个行为负责的人，得把图拿给对方看。
 - [`/poteto-help`](/skills/poteto-help) 的 skill 表里列了它。
 - `disable-model-invocation: true`：只有用户输入 `/statechart` 才运行。
 - 它自己不调用别的 skill。需要出图片时，按 `references/render.md` 用 Pele 渲染 SVG。
