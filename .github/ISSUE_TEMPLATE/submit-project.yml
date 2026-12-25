@@ -1,0 +1,59 @@
+name: 投递项目
+description: 推荐你的开源项目到“站长项目”页的社区推荐栏，审核通过后自动上架
+title: "[项目投递] "
+labels: ["投递"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎投递和 AI Agent 相关的开源项目。审核通过后，项目会以卡片形式出现在 [站长项目](https://kongxiaoan.github.io/pstack-learn/projects/) 页面。
+        不通过的投递会直接关闭，不另行说明理由。
+  - type: input
+    id: name
+    attributes:
+      label: 项目名称
+      placeholder: 例如 kdev
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub 仓库地址
+      description: 必须是公开的 GitHub 仓库
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: input
+    id: tagline
+    attributes:
+      label: 一句话介绍
+      description: 30 字以内，说清它是什么
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: 简介
+      description: 120 字以内，说清它解决什么问题、和 AI Agent 有什么关系
+    validations:
+      required: true
+  - type: input
+    id: site
+    attributes:
+      label: 官网或文档地址（可选）
+      placeholder: https://
+  - type: input
+    id: tags
+    attributes:
+      label: 标签（可选）
+      description: 最多 3 个，用逗号分隔
+      placeholder: CLI, MCP server
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我是这个项目的作者或维护者
+          required: true
+        - label: 项目以开源许可证发布
+          required: true

@@ -1,13 +1,20 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
+import { computed } from 'vue'
 import { projects } from './projects'
+import community from './community.json'
 import StarKdev from './StarKdev.vue'
+
+const props = defineProps<{ source?: 'own' | 'community' }>()
+const isCommunity = computed(() => props.source === 'community')
+const items = computed(() => (isCommunity.value ? (community as typeof projects) : projects))
+const detail = (p: { slug: string; site: string }) => (isCommunity.value ? p.site : withBase(`/projects/${p.slug}`))
 </script>
 
 <template>
   <div class="project-list">
-    <div v-for="p in projects" :key="p.slug" class="project-card">
-      <a class="project-main" :href="withBase(`/projects/${p.slug}`)">
+    <div v-for="p in items" :key="p.slug" class="project-card">
+      <a class="project-main" :href="detail(p)" :target="isCommunity ? '_blank' : undefined" :rel="isCommunity ? 'noopener nofollow' : undefined">
         <span class="project-name">{{ p.name }}</span>
         <span class="project-tagline">{{ p.tagline }}</span>
         <span class="project-summary">{{ p.summary }}</span>
@@ -17,10 +24,12 @@ import StarKdev from './StarKdev.vue'
       </a>
       <div class="project-actions">
         <StarKdev compact :repo="p.repo" :name="p.name" />
-        <a class="project-link" :href="withBase(`/projects/${p.slug}`)">详细介绍 →</a>
+        <a v-if="!isCommunity" class="project-link" :href="detail(p)">详细介绍 →</a>
+        <a v-else class="project-link" :href="detail(p)" target="_blank" rel="noopener nofollow">去看看 →</a>
       </div>
     </div>
   </div>
+  <p v-if="isCommunity && !items.length" class="project-empty">还没有收录的项目，欢迎成为第一个。</p>
 </template>
 
 <style scoped>
@@ -44,4 +53,5 @@ import StarKdev from './StarKdev.vue'
 .project-tag { padding: 2px 8px; border-radius: 10px; font-size: 12px; background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); }
 .project-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
 .project-link { font-size: 14px; font-weight: 500; color: var(--vp-c-brand-1); text-decoration: none !important; }
+.project-empty { color: var(--vp-c-text-2); font-size: 14px; }
 </style>

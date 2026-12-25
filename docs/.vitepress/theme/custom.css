@@ -51,3 +51,14 @@
 @media (min-width: 960px) {
   .Layout:has(.VPSidebar) .visitor-count { padding-left: calc(var(--vp-sidebar-width) + 24px); }
 }
+.vp-doc a.submit-btn {
+  display: inline-block;
+  margin: 8px 0 16px;
+  padding: 8px 20px;
+  border-radius: 20px;
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-white);
+  font-weight: 600;
+  text-decoration: none;
+}
+.vp-doc a.submit-btn:hover { background: var(--vp-c-brand-2); }

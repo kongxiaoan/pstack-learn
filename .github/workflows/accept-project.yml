@@ -1,0 +1,48 @@
+name: Accept project submission
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: accept-project
+  cancel-in-progress: false
+
+jobs:
+  accept:
+    if: github.event.label.name == '收录' && github.event.sender.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: run
+        run: node scripts/accept-project.mjs
+        continue-on-error: true
+      - name: Commit
+        if: steps.run.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/.vitepress/theme/community.json
+          git diff --cached --quiet || git commit -m "收录社区项目 #${{ github.event.issue.number }}"
+          git push
+      - name: Deploy
+        if: steps.run.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
+      - name: Reply
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          OK: ${{ steps.run.outcome == 'success' }}
+        run: |
+          gh issue comment "$ISSUE" --body-file accept-result.txt
+          if [ "$OK" = "true" ]; then gh issue close "$ISSUE" --reason completed; fi
