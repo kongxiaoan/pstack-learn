@@ -44,4 +44,4 @@ const i = list.findIndex((p) => p.repo.toLowerCase() === repo.toLowerCase())
 if (i >= 0) list[i] = entry
 else list.push(entry)
 writeFileSync(DATA, JSON.stringify(list, null, 2) + '\n')
-writeFileSync('accept-result.txt', `已收录 ${name}，部署完成后会出现在 https://kongxiaoan.github.io/pstack-learn/projects/#community 。感谢投递。`)
+writeFileSync('accept-result.txt', `已收录 ${name}，部署完成后会出现在 https://kongxiaoan.github.io/pstack-learn/projects/#community ，卡片上的“详细介绍”会链接到项目的 README。感谢投递。`)

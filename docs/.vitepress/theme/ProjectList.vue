@@ -8,7 +8,9 @@ import StarKdev from './StarKdev.vue'
 const props = defineProps<{ source?: 'own' | 'community' }>()
 const isCommunity = computed(() => props.source === 'community')
 const items = computed(() => (isCommunity.value ? (community as typeof projects) : projects))
-const detail = (p: { slug: string; site: string }) => (isCommunity.value ? p.site : withBase(`/projects/${p.slug}`))
+const readme = (repo: string) => `https://github.com/${repo}#readme`
+const detail = (p: { slug: string; repo: string }) => (isCommunity.value ? readme(p.repo) : withBase(`/projects/${p.slug}`))
+const hasSite = (p: { repo: string; site: string }) => !p.site.startsWith(`https://github.com/${p.repo}`)
 </script>
 
 <template>
@@ -25,7 +27,10 @@ const detail = (p: { slug: string; site: string }) => (isCommunity.value ? p.sit
       <div class="project-actions">
         <StarKdev compact :repo="p.repo" :name="p.name" />
         <a v-if="!isCommunity" class="project-link" :href="detail(p)">详细介绍 →</a>
-        <a v-else class="project-link" :href="detail(p)" target="_blank" rel="noopener nofollow">去看看 →</a>
+        <span v-else class="project-links">
+          <a v-if="hasSite(p)" class="project-link" :href="p.site" target="_blank" rel="noopener nofollow">官网</a>
+          <a class="project-link" :href="detail(p)" target="_blank" rel="noopener nofollow">详细介绍 →</a>
+        </span>
       </div>
     </div>
   </div>
@@ -54,4 +59,5 @@ const detail = (p: { slug: string; site: string }) => (isCommunity.value ? p.sit
 .project-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
 .project-link { font-size: 14px; font-weight: 500; color: var(--vp-c-brand-1); text-decoration: none !important; }
 .project-empty { color: var(--vp-c-text-2); font-size: 14px; }
+.project-links { display: flex; gap: 14px; }
 </style>
