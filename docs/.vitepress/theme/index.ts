@@ -4,6 +4,7 @@ import KdevCard from './KdevCard.vue'
 import PageComments from './PageComments.vue'
 import Forum from './Forum.vue'
 import StarKdev from './StarKdev.vue'
+import VisitorCount from './VisitorCount.vue'
 import './custom.css'
 
 export default {
@@ -11,6 +12,7 @@ export default {
   Layout: () =>
     h(DefaultTheme.Layout, null, {
       'doc-after': () => [h(KdevCard), h(PageComments)],
+      'layout-bottom': () => h(VisitorCount),
       'nav-bar-content-after': () => h('div', { class: 'nav-star' }, [h(StarKdev, { compact: true })]),
     }),
   enhanceApp({ app }) {

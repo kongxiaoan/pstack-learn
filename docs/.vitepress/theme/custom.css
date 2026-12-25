@@ -47,3 +47,7 @@
 .forum-desc { font-size: 14px; color: var(--vp-c-text-2); }
 .nav-star { display: flex; align-items: center; margin-left: 12px; }
 @media (max-width: 767px) { .nav-star { display: none; } }
+/* 访问计数：有侧栏时避开左侧固定侧栏 */
+@media (min-width: 960px) {
+  .Layout:has(.VPSidebar) .visitor-count { padding-left: calc(var(--vp-sidebar-width) + 24px); }
+}
