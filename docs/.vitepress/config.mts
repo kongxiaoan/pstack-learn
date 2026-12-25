@@ -91,8 +91,7 @@ export default withMermaid(defineConfig({
       { text: '原则', link: '/principles/' },
       { text: '官方指南', link: '/guide/' },
       { text: '论坛', link: '/forum' },
-      { text: 'kdev', link: 'https://kongxiaoan.github.io/kdev/' },
-      { text: 'saveslot', link: 'https://saveslot.ai' },
+      { text: '站长项目', link: '/projects/' },
     ],
     sidebar: {
       '/': [
@@ -123,6 +122,14 @@ export default withMermaid(defineConfig({
         { text: '工具 skill', collapsed: true, items: skillSidebar() },
         { text: '官方指南', collapsed: true, items: section('guide') },
         { text: 'benny 自动化', collapsed: true, items: section('benny') },
+        {
+          text: '站长项目',
+          items: [
+            { text: '项目列表', link: '/projects/' },
+            { text: 'kdev', link: '/projects/kdev' },
+            { text: 'saveslot', link: '/projects/saveslot' },
+          ],
+        },
         {
           text: '收尾',
           items: [{ text: '能带走什么', link: '/takeaways' }],

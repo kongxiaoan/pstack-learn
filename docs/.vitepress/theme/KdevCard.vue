@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { withBase, useData } from 'vitepress'
+const { frontmatter } = useData()
 import StarKdev from './StarKdev.vue'
 </script>
 
 <template>
-  <div class="kdev-card">
+  <div class="kdev-card" v-if="frontmatter.kdevCard !== false">
     <span class="kdev-tag">站长的开源项目</span>
     <a class="kdev-title" href="https://kongxiaoan.github.io/kdev/" target="_blank" rel="noopener">
       kdev：会一端，就能带着 AI 做完所有移动端
@@ -11,7 +13,8 @@ import StarKdev from './StarKdev.vue'
     <span class="kdev-desc">Android、iOS、Flutter、React Native 用同一套三层 + MVVM 架构，Agent 先交方案、你点头再写代码。CLI 给你，MCP server 给 Agent。</span>
     <div class="kdev-actions">
       <StarKdev />
-      <a class="kdev-more" href="https://kongxiaoan.github.io/kdev/" target="_blank" rel="noopener">看文档 →</a>
+      <a class="kdev-more" :href="withBase('/projects/kdev')">详细介绍 →</a>
+      <a class="kdev-more" :href="withBase('/projects/')">更多站长项目 →</a>
     </div>
   </div>
 </template>

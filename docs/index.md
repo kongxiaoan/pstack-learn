@@ -40,43 +40,11 @@ features:
 
 <div class="home-section">
 
-## 站长的另一个项目：kdev
+## 站长项目
 
-pstack 管的是 Agent 怎么干活。[kdev](https://kongxiaoan.github.io/kdev/) 管的是 Agent 写出来的移动端代码长什么样。
+站长在做的开源项目，都和 AI Agent 有关。点卡片看详细介绍，觉得有用的话点个 Star。
 
-你只熟悉一端，Agent 能帮你写完其他端，但写完之后别的端基本看不懂。kdev 让 Android、iOS、Flutter、React Native 都用同一套三层 + MVVM 架构，Agent 必须照着写：
-
-- **看得懂**：每一端的分层和类名都一样，`ViewModel → UseCase → Repository` 在哪端读法都相同。
-- **找得到**：`kdev where OrderListViewModel` 列出这个类在每一端的文件。
-- **管得住**：做新功能，Agent 先交方案，kdev 对照架构检查，你点头了它再写代码。
-
-命令行给你用，MCP server 给 Agent 用，Claude Code、Codex、Cursor 都能接。
-
-```bash
-npm install -g @kongpingan/kdev
-kdev create app
-```
-
-<StarKdev />
-
-[文档站](https://kongxiaoan.github.io/kdev/) · [GitHub](https://github.com/kongxiaoan/kdev)
-
-## 也推荐：saveslot
-
-[saveslot](https://saveslot.ai) 是各个 AI 共用的开源数据库，像 Git 一样留历史、能撤销。用 ChatGPT、Claude 和你常用的 AI 工具管客户、跟订单、记开支，聊着天就办好了。
-
-- **用 SQL 精确查询**：Agent 负责把你的话转成结构化写入，saveslot 负责校验、存储和查询，核心路径不调用模型。
-- **所有 Agent 共享一份数据**：Claude Code、Codex、Cursor、Claude 桌面端、VS Code 和你的脚本读写同一个库。
-- **留历史、留证据**：每个值都有时间线和原话出处。改动有冲突时先停下来等你确认，不会悄悄覆盖。
-
-```bash
-npm install -g @fluxvita/saveslot
-saveslot setup
-```
-
-Apache-2.0 开源，可以本地跑，也可以用托管版。
-
-[官网](https://saveslot.ai) · [GitHub](https://github.com/fluxvita/saveslot)
+<ProjectList />
 
 > 本站是非官方的个人学习笔记，与 pstack 作者和 Cursor 无关。
 

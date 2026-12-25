@@ -5,6 +5,7 @@ import PageComments from './PageComments.vue'
 import Forum from './Forum.vue'
 import StarKdev from './StarKdev.vue'
 import VisitorCount from './VisitorCount.vue'
+import ProjectList from './ProjectList.vue'
 import './custom.css'
 
 export default {
@@ -18,5 +19,6 @@ export default {
   enhanceApp({ app }) {
     app.component('Forum', Forum)
     app.component('StarKdev', StarKdev)
+    app.component('ProjectList', ProjectList)
   },
 }
