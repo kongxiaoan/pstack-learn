@@ -67,18 +67,21 @@ function skillSidebar(): DefaultTheme.SidebarItem[] {
   return groups
 }
 
+const base = process.env.SITE_BASE ?? '/pstack-learn/'
+
 export default withMermaid(defineConfig({
   lang: 'zh-CN',
   title: '土豆姐的 pstack',
   description: '把 Cursor 的 pstack 插件拆开讲：物理结构、架构设计、入口、剧本、原则和每一个 skill，附中英对照。',
-  base: process.env.SITE_BASE ?? '/pstack-learn/',
+  base,
   cleanUrls: true,
   lastUpdated: false,
   srcExclude: ['upstream/**'],
   ignoreDeadLinks: true,
-  head: [['link', { rel: 'icon', href: 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%235b3a8c%22/><text x=%2216%22 y=%2222%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22700%22>p</text></svg>' }]],
+  head: [['link', { rel: 'icon', type: 'image/png', href: `${base}logo.png` }]],
   markdown: { lineNumbers: false },
   themeConfig: {
+    logo: { src: '/logo.png', alt: '土豆姐' },
     nav: [
       { text: '开始', link: '/intro/what' },
       { text: '架构', link: '/structure/architecture' },

@@ -25,3 +25,7 @@
 }
 .vp-doc details.details div[class*='language-'] { max-height: 640px; overflow: auto; }
 .vp-doc table td, .vp-doc table th { vertical-align: top; }
+/* 土豆姐头像：导航和首页都裁成圆形 */
+.VPNavBarTitle .logo { border-radius: 50%; }
+.VPHero .image-src { border-radius: 50%; max-width: 280px; max-height: 280px; }
+.VPHero .image-bg { background-image: linear-gradient(-45deg, #f6c453 50%, #8a3b6a 50%); filter: blur(72px); opacity: 0.35; }

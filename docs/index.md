@@ -6,6 +6,9 @@ hero:
   name: 土豆姐的 pstack
   text: 把一套 Agent 工作流拆开来看
   tagline: pstack 是土豆姐（poteto）放在 Cursor 官方插件仓库里的一套 skill，她用它让 Agent 少写代码、写对代码。这里从文件结构讲到架构设计，再逐个讲入口、剧本、原则和工具 skill，每页都附中文译文和英文原文。
+  image:
+    src: /logo.png
+    alt: 土豆姐捧着烤红薯
   actions:
     - theme: brand
       text: 从这里开始
