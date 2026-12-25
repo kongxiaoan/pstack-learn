@@ -61,6 +61,23 @@ kdev create app
 
 [文档站](https://kongxiaoan.github.io/kdev/) · [GitHub](https://github.com/kongxiaoan/kdev)
 
+## 也推荐：saveslot
+
+[saveslot](https://saveslot.ai) 是各个 AI 共用的开源数据库，像 Git 一样留历史、能撤销。用 ChatGPT、Claude 和你常用的 AI 工具管客户、跟订单、记开支，聊着天就办好了。
+
+- **用 SQL 精确查询**：Agent 负责把你的话转成结构化写入，saveslot 负责校验、存储和查询，核心路径不调用模型。
+- **所有 Agent 共享一份数据**：Claude Code、Codex、Cursor、Claude 桌面端、VS Code 和你的脚本读写同一个库。
+- **留历史、留证据**：每个值都有时间线和原话出处。改动有冲突时先停下来等你确认，不会悄悄覆盖。
+
+```bash
+npm install -g @fluxvita/saveslot
+saveslot setup
+```
+
+Apache-2.0 开源，可以本地跑，也可以用托管版。
+
+[官网](https://saveslot.ai) · [GitHub](https://github.com/fluxvita/saveslot)
+
 > 本站是非官方的个人学习笔记，与 pstack 作者和 Cursor 无关。
 
 </div>

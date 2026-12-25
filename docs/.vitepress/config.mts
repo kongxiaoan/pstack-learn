@@ -92,6 +92,7 @@ export default withMermaid(defineConfig({
       { text: '官方指南', link: '/guide/' },
       { text: '论坛', link: '/forum' },
       { text: 'kdev', link: 'https://kongxiaoan.github.io/kdev/' },
+      { text: 'saveslot', link: 'https://saveslot.ai' },
     ],
     sidebar: {
       '/': [
@@ -151,7 +152,7 @@ export default withMermaid(defineConfig({
     socialLinks: [{ icon: 'github', link: 'https://github.com/cursor/plugins/tree/main/pstack' }],
     footer: {
       message: '非官方学习笔记。内容译自 cursor/plugins 仓库的 pstack（MIT 许可，作者 Lauren Tan），快照 559923e，2026-12-22。',
-      copyright: '站长的开源项目：<a href="https://github.com/kongxiaoan/kdev" target="_blank">kdev</a>，带着 AI 做完所有移动端',
+      copyright: '站长的开源项目：<a href="https://github.com/kongxiaoan/kdev" target="_blank">kdev</a>，带着 AI 做完所有移动端 · 也推荐 <a href="https://github.com/fluxvita/saveslot" target="_blank">saveslot</a>，各个 AI 共用的开源数据库',
     },
   },
 }))
