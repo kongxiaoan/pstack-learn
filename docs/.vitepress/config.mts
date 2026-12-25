@@ -90,6 +90,7 @@ export default withMermaid(defineConfig({
       { text: 'skill', link: '/skills/arena' },
       { text: '原则', link: '/principles/' },
       { text: '官方指南', link: '/guide/' },
+      { text: '论坛', link: '/forum' },
       { text: 'kdev', link: 'https://kongxiaoan.github.io/kdev/' },
     ],
     sidebar: {
