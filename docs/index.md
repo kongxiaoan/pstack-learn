@@ -57,6 +57,8 @@ npm install -g @kongpingan/kdev
 kdev create app
 ```
 
+<StarKdev />
+
 [文档站](https://kongxiaoan.github.io/kdev/) · [GitHub](https://github.com/kongxiaoan/kdev)
 
 > 本站是非官方的个人学习笔记，与 pstack 作者和 Cursor 无关。

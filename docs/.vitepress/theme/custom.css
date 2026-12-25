@@ -45,3 +45,5 @@
 .forum-tab:hover { color: var(--vp-c-brand-1); border-color: var(--vp-c-brand-1); }
 .forum-tab.active { color: #fff; background: var(--vp-c-brand-1); border-color: var(--vp-c-brand-1); }
 .forum-desc { font-size: 14px; color: var(--vp-c-text-2); }
+.nav-star { display: flex; align-items: center; margin-left: 12px; }
+@media (max-width: 767px) { .nav-star { display: none; } }
