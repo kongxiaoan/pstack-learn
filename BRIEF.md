@@ -1,4 +1,4 @@
-# pstack 学习站：写作与翻译守则
+# 土豆姐的 pstack：写作与翻译守则
 
 这个站把 cursor/plugins 仓库里的 pstack 插件（快照在 `docs/upstream/`，MIT 许可）讲给中文读者。读者是国内的工程师，想学这套 Agent 工作流是怎么设计的。站点用 VitePress 1.6.4，源文件在 `docs/`。
 

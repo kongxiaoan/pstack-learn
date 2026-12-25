@@ -1,4 +1,4 @@
-# pstack 学习站
+# 土豆姐的 pstack
 
 把 [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) 仓库里的 pstack 插件拆开讲：物理结构、架构设计、入口 `poteto-mode`、22 个剧本、24 条原则、35 个工具 skill、官方指南和 benny 自动化。每页包括中文导读、完整中文译文和英文原文。
 

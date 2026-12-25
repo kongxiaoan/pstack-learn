@@ -69,7 +69,7 @@ function skillSidebar(): DefaultTheme.SidebarItem[] {
 
 export default withMermaid(defineConfig({
   lang: 'zh-CN',
-  title: 'pstack 学习站',
+  title: '土豆姐的 pstack',
   description: '把 Cursor 的 pstack 插件拆开讲：物理结构、架构设计、入口、剧本、原则和每一个 skill，附中英对照。',
   base: process.env.SITE_BASE ?? '/pstack-learn/',
   cleanUrls: true,
