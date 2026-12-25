@@ -90,6 +90,7 @@ export default withMermaid(defineConfig({
       { text: 'skill', link: '/skills/arena' },
       { text: '原则', link: '/principles/' },
       { text: '官方指南', link: '/guide/' },
+      { text: 'kdev', link: 'https://kongxiaoan.github.io/kdev/' },
     ],
     sidebar: {
       '/': [
@@ -148,8 +149,8 @@ export default withMermaid(defineConfig({
     },
     socialLinks: [{ icon: 'github', link: 'https://github.com/cursor/plugins/tree/main/pstack' }],
     footer: {
-      message: '内容译自 cursor/plugins 仓库的 pstack（MIT 许可，作者 Lauren Tan），快照 559923e，2026-12-22。',
-      copyright: '中文讲解与译文为个人学习笔记',
+      message: '非官方学习笔记。内容译自 cursor/plugins 仓库的 pstack（MIT 许可，作者 Lauren Tan），快照 559923e，2026-12-22。',
+      copyright: '站长的开源项目：<a href="https://github.com/kongxiaoan/kdev" target="_blank">kdev</a>，带着 AI 做完所有移动端',
     },
   },
 }))

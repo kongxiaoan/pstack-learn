@@ -37,3 +37,28 @@ features:
     details: 每页先讲解，再给完整译文，最后可以展开英文原文逐句核对。
     link: /intro/how-to-read
 ---
+
+<div class="home-section">
+
+## 站长的另一个项目：kdev
+
+pstack 管的是 Agent 怎么干活。[kdev](https://kongxiaoan.github.io/kdev/) 管的是 Agent 写出来的移动端代码长什么样。
+
+你只熟悉一端，Agent 能帮你写完其他端，但写完之后别的端基本看不懂。kdev 让 Android、iOS、Flutter、React Native 都用同一套三层 + MVVM 架构，Agent 必须照着写：
+
+- **看得懂**：每一端的分层和类名都一样，`ViewModel → UseCase → Repository` 在哪端读法都相同。
+- **找得到**：`kdev where OrderListViewModel` 列出这个类在每一端的文件。
+- **管得住**：做新功能，Agent 先交方案，kdev 对照架构检查，你点头了它再写代码。
+
+命令行给你用，MCP server 给 Agent 用，Claude Code、Codex、Cursor 都能接。
+
+```bash
+npm install -g @kongpingan/kdev
+kdev create app
+```
+
+[文档站](https://kongxiaoan.github.io/kdev/) · [GitHub](https://github.com/kongxiaoan/kdev)
+
+> 本站是非官方的个人学习笔记，与 pstack 作者和 Cursor 无关。
+
+</div>
